@@ -1,12 +1,36 @@
 package Lam_HW2;
 import java.util.Scanner;
 
-public class game {
+class game {
     Scanner input = new Scanner(System.in);
+    Scanner input2 = new Scanner(System.in);
     int DICE_IN_PLAY = 5;
     int hand[];
+    char playAgain = 'y';
     Dice dice = new Dice();
+    Scoring scoring = new Scoring();
     String keep = "nnnnn"; // setup to roll all dice in the first roll
+    int turn = 1;
+
+    public void startGame(){
+        while (playAgain == 'y'){
+        rollingPhase();
+        scoringPhase();
+        }
+    }
+
+    public void rollDice(int DICE_IN_PLAY){
+        for (int dieNumber = 0; dieNumber < DICE_IN_PLAY; dieNumber++)
+            {
+                if (keep.charAt(dieNumber) != 'y')
+                    //dice.rollDie(dieNumber);
+                    hand[dieNumber] = dice.rollDie(dieNumber);
+            }
+    }
+    //*Rolls all dice. Changes the dice based on whether or not it was kept. */
+    //main:
+    public void rollingPhase(){
+        keep = "nnnnn"; // setup to roll all dice in the first roll
         int turn = 1;
         while (turn < 4 && keep != "yyyyy")
         {
@@ -14,14 +38,18 @@ public class game {
             for (int dieNumber = 0; dieNumber < DICE_IN_PLAY; dieNumber++)
             {
                 if (keep.charAt(dieNumber) != 'y')
-                    dice.rollDie(dieNumber);
+                    //dice.rollDie(dieNumber);
+                    hand[dieNumber] = dice.rollDie(dieNumber);
             }
             // output roll
             System.out.print("Your roll was: ");
+            /* 
             for (int dieNumber = 0; dieNumber < DICE_IN_PLAY; dieNumber++)
             {
                 System.out.print(hand[dieNumber] + " ");
             }
+            */
+            //dice.printDie();
             System.out.println();
             // if not the last roll of the hand prompt the user for dice to keep
             if (turn < 3)
@@ -31,7 +59,9 @@ public class game {
             }
             turn++;
         }
-
+    }
+    
+    public void scoringPhase(){
         // start scoring
         // hand needs to be sorted to check for straights
         dice.sortArray(hand, DICE_IN_PLAY);
@@ -111,11 +141,12 @@ public class game {
         cout << "\nEnter 'y' to play again ";
         cin >> playAgain;
     */
-        System.out.print("Score " + scoring.totalAllDice(hand) + " on the ");
+        System.out.print("Score " + dice.totalAllDice(hand) + " on the ");
         System.out.println("Chance line");
         System.out.print("Enter 'y' to play again ");
-        Scanner input2 = new Scanner(System.in);
-        input2 = input2.nextLine();
+        String dummy = input2.nextLine();
+        playAgain = dummy.charAt(0);
+        //keep.charAt(dieNumber)
     }
 }
 

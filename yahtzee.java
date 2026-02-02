@@ -8,8 +8,9 @@ bool fullHouseFound(int[]);
 int totalAllDice(int[]);
 void sortArray(int[], int);
 */
-
-class Scoring{
+public class yahtzee{
+    private int hand[];
+    private int DICE_IN_PLAY = 5;
     int maxOfAKindFound(int[]hand){
         int maxCount = 0;
         int currentCount;
@@ -39,7 +40,7 @@ class Scoring{
                 maxLength = curLength;
         }
         return maxLength;
-        }
+    }
     boolean fullHouseFound(int[] hand){
         boolean foundFH = false;
         boolean found3K = false;
@@ -62,15 +63,6 @@ class Scoring{
             foundFH = true;
         return foundFH;
     }
-}
-
-class Dice{
-    private int hand[];
-    private int DICE_IN_PLAY = 5;
-    void Dice(){
-        DICE_IN_PLAY = 5;
-        int hand[] = new int[DICE_IN_PLAY];
-    }
     public int totalAllDice(int[] hand){
         int total = 0;
         for (int diePosition = 0; diePosition < 5; diePosition++)
@@ -88,14 +80,14 @@ class Dice{
         return roll;
     }
     public void printDie(){
-        System.out.print("Your roll was: ");
+           System.out.print("Your roll was: ");
             for (int dieNumber = 0; dieNumber < DICE_IN_PLAY; dieNumber++)
             {
                 System.out.print(hand[dieNumber] + " ");
             }
     }
     public void sortArray(int array[], int size)
-// bubble sort from Gaddis chapter 8
+    // bubble sort from Gaddis chapter 8
     {
         boolean swap;
         int temp;
@@ -114,4 +106,4 @@ class Dice{
             }
         } while (swap);
     }
-    }
+}

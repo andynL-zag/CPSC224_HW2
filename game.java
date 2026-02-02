@@ -5,7 +5,7 @@ class game {
     Scanner input = new Scanner(System.in);
     Scanner input2 = new Scanner(System.in);
     int DICE_IN_PLAY = 5;
-    int hand[];
+    int hand[] = new int[DICE_IN_PLAY];
     char playAgain = 'y';
     yahtzee Yahtzee = new yahtzee();
     String keep = "nnnnn"; // setup to roll all dice in the first roll

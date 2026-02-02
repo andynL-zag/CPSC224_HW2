@@ -9,7 +9,7 @@ int totalAllDice(int[]);
 void sortArray(int[], int);
 */
 public class yahtzee{
-    private int hand[];
+    //private int hand[];
     private int DICE_IN_PLAY = 5;
     int maxOfAKindFound(int[]hand){
         int maxCount = 0;
@@ -76,10 +76,10 @@ public class yahtzee{
     {   
         Random r = new Random();   
         int roll = r.nextInt(5) + 1;
-        hand[dieNumber] = roll;
+        //hand[dieNumber] = roll;
         return roll;
     }
-    public void printDie(){
+    public void printDie(int hand[]){
            System.out.print("Your roll was: ");
             for (int dieNumber = 0; dieNumber < DICE_IN_PLAY; dieNumber++)
             {
